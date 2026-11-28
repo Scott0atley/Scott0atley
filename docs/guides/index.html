@@ -14,7 +14,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="../index.html"><b>Scott Oatley</b><span>Sociology / UCL</span></a>
+    <a class="brand" href="../index.html"><b>Scott Oatley</b><span>UCL</span></a>
     <nav class="menu" aria-label="Main">
       <a href="../research/index.html">Research</a>
       <a class="active" href="../guides/index.html">Guides</a>
@@ -51,6 +51,7 @@ const GUIDES = [
   ["Paper", "Measuring social class", "RGSC, EGP, NS-SEC, ESeC, Wright and inductive measures, and how to choose between them.", "../papers/guide-measuring-social-class.html", "class"],
   ["Paper", "Measuring educational attainment", "Years of education, NVQ levels, CASMIN, ISCED and scaled measures.", "../papers/guide-measuring-educational-attainment.html", "education"],
   ["Paper", "socstrat", "Build NS-SEC and RGSC from SOC codes in Stata, with the full SOC 1990 matrix to explore.", "../papers/guide-socstrat.html", "matrix"],
+  ["Paper", "Sexual orientation pay gaps", "Step through ten staged models, take each gap apart, and follow the disadvantage beyond pay.", "../papers/guide-sexuality-pay-gaps.html", "paygap"],
   ["Project", "Ethnicity in ELSA", "Which waves record what, carrying values across waves, and which waves to use.", "../projects/guide-elsa-ethnicity.html", "waves"],
   ["Workshop", "Surveys in Shiny", "Widgets, reactivity, storing responses in Google Sheets, consent and required questions.", "../training/guide-shiny-surveys.html", "form"],
   ["Workshop", "Jupyter for social research", "Installing, connecting Stata, cells, Markdown and keyboard shortcuts.", "../training/guide-jupyter.html", "cells"]
@@ -97,6 +98,16 @@ const DRAW = {
       const v = (r * 3 + c * 2) % 4;
       s += '<rect class="' + ["acc", "ink", "hollow", "hl"][v] + '" x="' + (52 + c * 29) + '" y="' + (14 + r * 19) + '" width="24" height="15"/>';
     }
+    return s;
+  },
+  // Four gaps closing towards zero as controls are added.
+  paygap: () => {
+    let s = '<line class="line" x1="24" y1="62" x2="276" y2="62"/>';
+    [-34, -14, 40, 8].forEach((start, i) => {
+      let d = "";
+      for (let m = 0; m < 10; m++) d += (m ? "L" : "M") + (30 + m * 26) + " " + (62 - start * Math.pow(0.72, m)).toFixed(1);
+      s += '<path class="line" d="' + d + '"/><circle class="' + (i === 1 ? "acc" : i === 2 ? "hl" : "ink") + '" cx="30" cy="' + (62 - start) + '" r="6"/>';
+    });
     return s;
   },
   // Twelve survey waves; detailed ethnicity at waves 5, 6, 7 and 11.

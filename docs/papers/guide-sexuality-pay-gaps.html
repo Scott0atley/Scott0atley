@@ -49,16 +49,16 @@
   <div class="navhead">Contents</div>
   <ol>
     <li><a href="#start">The answer first</a></li>
-    <li><a href="#steps">1. The gap, step by step</a></li>
-    <li><a href="#parts">2. What each gap is made of</a></li>
-    <li><a href="#robust">3. Is it robust?</a></li>
-    <li><a href="#channels">4. The channels</a></li>
-    <li><a href="#beyond">5. Beyond pay</a></li>
-    <li><a href="#entry">6. Entry or progression</a></li>
-    <li><a href="#age">7. Age and cohort</a></li>
-    <li><a href="#dist">8. Across the pay distribution</a></li>
-    <li><a href="#occ">9. Between occupations</a></li>
-    <li><a href="#left">10. Who is left out</a></li>
+    <li><a href="#data">1. Why, and the data</a></li>
+    <li><a href="#steps">2. The gap, step by step</a></li>
+    <li><a href="#parts">3. What each gap is made of</a></li>
+    <li><a href="#robust">4. Is it robust?</a></li>
+    <li><a href="#dist">5. Across the pay distribution</a></li>
+    <li><a href="#occ">6. Between occupations</a></li>
+    <li><a href="#channels">7. The channels</a></li>
+    <li><a href="#beyond">8. Beyond pay</a></li>
+    <li><a href="#entry">9. Entry, progression and age</a></li>
+    <li><a href="#means">10. What it means</a></li>
     <li><a href="#check">11. Check yourself</a></li>
     <li><a href="#paper">12. Paper, slides and code</a></li>
   </ol>
@@ -69,7 +69,7 @@
   <h1>Sexual orientation pay gaps: an interactive guide</h1>
   <p class="sub">Hours, occupations and what remains, in fifteen waves of the UK Household Longitudinal Study</p>
   <p class="presentlink"><a href="?present=1">Presentation mode</a> (large type, no menus; press P to switch)</p>
-  <p class="muted small">Based on Oatley, S. (2026) <em>Hours, Occupations and What Remains: Sexual Orientation Pay Gaps in the UK Household Longitudinal Study</em>. Working paper.</p>
+  <p class="muted small">Based on Oatley, S. (2026) <em>Hours, Occupations and What Remains: Sexual Orientation Pay Gaps in the UK Household Longitudinal Study</em>. Working paper, forthcoming.</p>
   <p>Do gay, lesbian and bisexual employees in the UK earn more or less than heterosexual employees of the same sex, and why? This guide walks through the paper's results. Every chart is drawn in your browser from the results the analysis produced. Gaps are in <b>log points</b> of usual net monthly pay: −0.10 is about 10% less, +0.27 about 31% more.</p>
 
   <div class="cards4" id="cards"></div>
@@ -77,7 +77,25 @@
   <p><b>The short version.</b> Bisexual men earn less and lesbian women more. Hours and occupation account for most of both gaps, and within the same job no gap survives. The disadvantage lies earlier: in getting work, and in which jobs and how many hours people get.</p>
 </header>
 
-<h2 id="steps"><span class="num">1</span>The gap, step by step</h2>
+<h2 id="data"><span class="num">1</span>Why this question, and these data</h2>
+<p>Research in the United States has found, since the 1990s, that gay men tend to earn less and lesbian women more than comparable heterosexual people. UK evidence is thinner and older. Most UK studies infer orientation from same-sex couples, which leaves out single people and cannot see bisexual people at all, and most ask whether a gap survives a long list of controls rather than what it is made of. The project also began from the class ceiling: does class origin explain any of these gaps?</p>
+<p>The data are fifteen waves of the UK Household Longitudinal Study (Understanding Society, 2009–2024): 191,481 person-waves from 31,759 employees aged 16–66, with between 216 and 475 people in each sexual minority group. Orientation is self-identified: every adult was asked at waves 3 and 9, and 16–21-year-olds at the other waves. Each group is compared with heterosexual people of the same sex.</p>
+<h3 id="age">Who reports as bisexual</h3>
+<p>Bisexual people are much younger on average (35 for men and 31 for women, against 42).</p>
+<p>Is the rise in bisexual reporting people relabelling as they age, or a cohort change? Within each birth cohort, compare the share reporting bisexual in waves 1–8 and in waves 9–15. If people relabelled as heterosexual with age, the later share would be lower.</p>
+<div class="widget">
+  <div class="controls"><label>Sex <span class="seg" id="kS"><button class="on" data-v="female">Women</button><button data-v="male">Men</button></span></label><label>Identity <span class="seg" id="kI"><button class="on" data-v="bi">Bisexual</button><button data-v="gay">Gay or lesbian</button></span></label></div>
+  <div id="kPlot"></div>
+  <div class="legend"><span style="--c:#9aa1ab">waves 1–8</span><span style="--c:#111">waves 9–15</span></div>
+  <p class="small muted">“&lt;10”: fewer than 10 people, not shown.</p>
+</div>
+
+<h3 id="left">Who is left out</h3>
+<p>The analysis drops people who answered “other” or “prefer not to say”. That is not neutral.</p>
+<table id="nTab"></table>
+<p>Some of those who prefer not to say are sexual minority people, disproportionately from ethnic minorities. A survey experiment, for instance in the Understanding Society Innovation Panel, could test follow-up questions that bring some of them back into the data.</p>
+
+<h2 id="steps"><span class="num">2</span>The gap, step by step</h2>
 <p>Men and women are modelled separately. Each model adds one block of controls to the one before. Drag the slider to add the blocks and watch where each gap moves.</p>
 <div class="widget">
   <div class="controls">
@@ -90,7 +108,7 @@
   <div class="try"><b>Try</b><ul><li>Step from M3 to M4 for gay men: holding education constant reveals a penalty their qualifications were hiding.</li><li>Step from M6 to M7: adding hours is the biggest single move for every group.</li><li>Switch to hourly pay: most of the lesbian premium is longer hours.</li></ul></div>
 </div>
 
-<h2 id="parts"><span class="num">2</span>What each gap is made of</h2>
+<h2 id="parts"><span class="num">3</span>What each gap is made of</h2>
 <p>The Gelbach decomposition splits the whole change from M1 to M10 into one part for each block, whatever the order they were added in. A bar on the same side as the gap explains part of it; a bar on the other side was masking part of it.</p>
 <div class="widget">
   <div class="controls">
@@ -101,7 +119,7 @@
   <div class="readout" id="gOut"></div>
 </div>
 
-<h2 id="robust"><span class="num">3</span>Is it robust?</h2>
+<h2 id="robust"><span class="num">4</span>Is it robust?</h2>
 <p>Each check changes one thing in the full model (M10). If unequal pay for the same work were there, some check should find it.</p>
 <div class="widget">
   <div class="controls"><label>Group <select id="rG"></select></label></div>
@@ -114,44 +132,7 @@
   <div id="oPlot"></div>
 </div>
 
-<h2 id="channels"><span class="num">4</span>The channels</h2>
-<p>If the gaps are made of hours and occupations, look at those directly. Each channel is compared with heterosexual people of the same sex, with pre-work controls only (ethnicity, age, year, parental class).</p>
-<div class="widget">
-  <div class="controls"><label>Channel <select id="cC"></select></label></div>
-  <div id="cPlot"></div>
-</div>
-
-<h2 id="beyond"><span class="num">5</span>Beyond pay</h2>
-<p>The pay sample holds only people in work. These are age-adjusted shares for everyone aged 16–66, or for employees where marked.</p>
-<div class="widget">
-  <div class="controls"><label>Measure <select id="bI"></select></label></div>
-  <div id="bPlot"></div>
-  <div class="readout" id="bOut"></div>
-</div>
-
-<h2 id="entry"><span class="num">6</span>Entry or progression</h2>
-<p>Do bisexual men start lower, or fall behind? The first three bars compare the average pay of their occupation with heterosexual men's at each age. The last three follow the same people from one wave to the next.</p>
-<div class="widget">
-  <div class="controls"><label>Group <select id="eG"></select></label></div>
-  <div id="ePlot"></div>
-  <div class="readout" id="eOut"></div>
-</div>
-
-<h2 id="age"><span class="num">7</span>Age and cohort</h2>
-<p>Bisexual people are much younger on average (35 for men and 31 for women, against 42). The gaps by age group:</p>
-<div class="widget">
-  <div class="controls"><label>Model <span class="seg" id="aM"><button class="on" data-v="M1 by age group">M1</button><button data-v="M10 by age group">M10</button></span></label></div>
-  <div id="aPlot"></div>
-</div>
-<p>Is the rise in bisexual reporting people relabelling as they age, or a cohort change? Within each birth cohort, compare the share reporting bisexual in waves 1–8 and in waves 9–15. If people relabelled as heterosexual with age, the later share would be lower.</p>
-<div class="widget">
-  <div class="controls"><label>Sex <span class="seg" id="kS"><button class="on" data-v="female">Women</button><button data-v="male">Men</button></span></label><label>Identity <span class="seg" id="kI"><button class="on" data-v="bi">Bisexual</button><button data-v="gay">Gay or lesbian</button></span></label></div>
-  <div id="kPlot"></div>
-  <div class="legend"><span style="--c:#9aa1ab">waves 1–8</span><span style="--c:#111">waves 9–15</span></div>
-  <p class="small muted">“&lt;10”: fewer than 10 people, not shown.</p>
-</div>
-
-<h2 id="dist"><span class="num">8</span>Across the pay distribution</h2>
+<h2 id="dist"><span class="num">5</span>Across the pay distribution</h2>
 <p>An average can hide different gaps for the low- and high-paid. These are gaps at five percentiles of each sex's pay (recentred influence function regressions).</p>
 <div class="widget">
   <div class="controls"><label>Group <select id="qG"></select></label></div>
@@ -160,7 +141,7 @@
   <div class="readout" id="qOut"></div>
 </div>
 
-<h2 id="occ"><span class="num">9</span>Between occupations</h2>
+<h2 id="occ"><span class="num">6</span>Between occupations</h2>
 <p>The average within-job gap is close to zero, but it is not zero in every occupation. Each dot is one occupation group (3-digit SOC 2000 minor group, named by the occupations it contains) and its estimated gap among people in the same group with the same controls (empirical Bayes: estimates from groups with few people are pulled towards the average). Hover for the occupations.</p>
 <p class="small muted">Disclosure control: an occupation group is shown for a sexual minority group only if at least 10 different people from it work there, and no counts are shown. Few detailed (4-digit) occupations pass that test, so single occupations are shown at the 3-digit level; the variance estimates in the table below use 4-digit occupations.</p>
 <div class="widget">
@@ -177,10 +158,45 @@
 <p class="small muted" id="vMixNote"></p>
 <table id="vTab"></table>
 
-<h2 id="left"><span class="num">10</span>Who is left out</h2>
-<p>The analysis drops people who answered “other” or “prefer not to say”. That is not neutral.</p>
-<table id="nTab"></table>
-<p>Some of those who prefer not to say are sexual minority people, disproportionately from ethnic minorities. A survey experiment, for instance in the Understanding Society Innovation Panel, could test follow-up questions that bring some of them back into the data.</p>
+<h2 id="channels"><span class="num">7</span>The channels</h2>
+<p>If the gaps are made of hours and occupations, look at those directly. Each channel is compared with heterosexual people of the same sex, with pre-work controls only (ethnicity, age, year, parental class).</p>
+<div class="widget">
+  <div class="controls"><label>Channel <select id="cC"></select></label></div>
+  <div id="cPlot"></div>
+</div>
+
+<h2 id="beyond"><span class="num">8</span>Beyond pay</h2>
+<p>The pay sample holds only people in work. These are age-adjusted shares for everyone aged 16–66, or for employees where marked.</p>
+<div class="widget">
+  <div class="controls"><label>Measure <select id="bI"></select></label></div>
+  <div id="bPlot"></div>
+  <div class="readout" id="bOut"></div>
+</div>
+
+<h2 id="entry"><span class="num">9</span>Entry, progression and age</h2>
+<p>Do bisexual men start lower, or fall behind? The first three bars compare the average pay of their occupation with heterosexual men's at each age. The last three follow the same people from one wave to the next.</p>
+<div class="widget">
+  <div class="controls"><label>Group <select id="eG"></select></label></div>
+  <div id="ePlot"></div>
+  <div class="readout" id="eOut"></div>
+</div>
+
+<p>The same age split for pay itself. Bisexual women have no gap on average because two opposite gaps cancel: a penalty under 30 and a premium at 30–44. The lesbian premium builds with age.</p>
+<div class="widget">
+  <div class="controls"><label>Model <span class="seg" id="aM"><button class="on" data-v="M1 by age group">M1</button><button data-v="M10 by age group">M10</button></span></label></div>
+  <div id="aPlot"></div>
+</div>
+<h2 id="means"><span class="num">10</span>What it means</h2>
+<p><b>Four groups, four stories.</b></p>
+<ul>
+  <li><b>Bisexual men:</b> a raw penalty of about 10% that runs through lower-paid occupations and fewer hours, none within jobs. They are twice as often unemployed, and the occupational gap is there at entry, not built by slower progression.</li>
+  <li><b>Lesbian women:</b> a premium of hours and occupation that builds with age, consistent with heterosexual women's paid work being constrained by unpaid care.</li>
+  <li><b>Gay men:</b> better qualified and more often in London, but in lower-paid occupations and working fewer hours; the two roughly cancel.</li>
+  <li><b>Bisexual women:</b> no pay gap on average, but a penalty under 30 and a premium at 30–44; more often unemployed and distressed.</li>
+</ul>
+<p><b>Class origin explains none of it.</b> Parental class adds under 0.002 to any gap. Origin and orientation are separate dimensions of pay inequality.</p>
+<p><b>Where policy should look.</b> Like-for-like pay audits would find little. The disadvantage is in getting into work and into good jobs, and in how many hours people get; orientation monitoring should show representation across grades, occupations and hours, and should count bisexual people separately rather than pooling “LGB”.</p>
+<p><b>What these estimates cannot tell us.</b> They describe where gaps sit, not why: no decomposition identifies discrimination, and hours and occupation are partly outcomes of orientation, so the within-job gap is a lower bound. The pay models cover employees only. Orientation is self-reported at a few waves, and young people's reports change in both directions.</p>
 
 <h2 id="check"><span class="num">11</span>Check yourself</h2>
 <div class="guide" id="quiz"></div>

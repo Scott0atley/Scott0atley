@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class Calculator | Dr Scott Oatley</title>
+<meta name="description" content="Answer the survey questions behind five measures of social class (BBC Classic, neo-Marxian, NS-SEC, RGSC and CAMSIS), plus free school meals and income and wealth, and compare where each places you.">
+<meta property="og:title" content="Class Calculator | Dr Scott Oatley">
+<meta property="og:description" content="Answer the survey questions behind five measures of social class (BBC Classic, neo-Marxian, NS-SEC, RGSC and CAMSIS), plus free school meals and income and wealth, and compare where each places you.">
+<meta property="og:image" content="https://scott0atley.github.io/Scott0atley/img/profile.jpeg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232e7d6b'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'%3ESO%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css?v=4">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../index.html"><b>Scott Oatley</b><span>UCL</span></a>
+    <nav class="menu" aria-label="Main">
+      <a href="../research/index.html">Research</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="../teaching/index.html">Teaching &amp; training</a>
+      <a class="active" href="../projects/index.html">Tools</a>
+      <a href="../cv/index.html">CV</a>
+    </nav>
+    <div class="social">
+      <a href="https://bsky.app/profile/scottoatley.bsky.social" aria-label="Bluesky"><svg viewBox="0 0 24 24"><path d="M12 10.8c-1.09-2.11-4.05-6.05-6.8-8C2.57.94 1.56 1.27.9 1.57.14 1.91 0 3.08 0 3.77c0 .69.38 5.65.62 6.48.82 2.74 3.71 3.66 6.38 3.36-3.91.58-7.39 2-2.83 7.08 5.01 5.19 6.87-1.11 7.83-4.31.95 3.2 2.05 9.27 7.73 4.31 4.27-4.31 1.17-6.5-2.74-7.08 2.67.3 5.57-.62 6.38-3.36.25-.83.63-5.79.63-6.48 0-.69-.14-1.86-.9-2.2-.66-.3-1.67-.62-4.3 1.24C16.05 4.75 13.09 8.69 12 10.8Z"/></svg></a>
+      <a href="https://github.com/Scott0atley" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a>
+      <a href="https://www.linkedin.com/in/scott-oatley-b87408157/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+      <a href="mailto:qtznoat@ucl.ac.uk" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.2-8 5-8-5V6l8 5 8-5v2.2Z"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<style>
+/* Class Calculator: page-specific styles, built on the site tokens in site.css */
+.cc-steps { display: flex; flex-wrap: wrap; margin: 24px 0 0; border: 1px solid var(--rule); width: fit-content; max-width: 100%; counter-reset: step; }
+.cc-steps button { counter-increment: step; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; padding: 9px 14px; border: 0; border-right: 1px solid var(--hair); background: var(--sheet); color: var(--ink); cursor: pointer; }
+.cc-steps button::before { content: counter(step); color: var(--muted); margin-right: 8px; }
+.cc-steps button:last-child { border-right: 0; }
+.cc-steps button:hover { background: var(--paper); }
+.cc-steps button.on { background: var(--yellow); color: var(--on-yellow); }
+.cc-steps button.on::before { color: var(--on-yellow); }
+.cc-steps button.done::after { content: " \2713"; color: var(--blue); }
+.cc-steps button.on.done::after { color: var(--on-yellow); }
+
+.cc-panel { border: 1px solid var(--rule); border-top: 0; background: var(--sheet); padding: 28px 28px 32px; margin-top: -1px; outline: none; scroll-margin-top: 90px; }
+.cc-panel > h2 { font-size: 30px; margin: 0 0 6px; }
+.cc-lede { color: var(--muted); max-width: 64ch; margin: 0 0 24px; }
+
+/* Step 1: choose measures */
+.cc-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); margin-bottom: 24px; }
+.cc-pick label { display: grid; grid-template-columns: 28px 1fr; gap: 4px 10px; padding: 16px 16px 18px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); cursor: pointer; background: var(--paper); }
+.cc-pick label:hover { background: var(--sheet); }
+.cc-pick label.on { background: var(--sheet); box-shadow: inset 4px 0 0 var(--blue); }
+.cc-pick input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--blue); }
+.cc-pick b { font-family: var(--display); font-size: 21px; line-height: 1.2; }
+.cc-pick em { grid-column: 2; font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--blue); }
+.cc-pick span { grid-column: 2; color: var(--muted); font-size: 16px; }
+.cc-pick a { grid-column: 2; font-family: var(--mono); font-size: 12px; justify-self: start; }
+
+.cc .page-head .meta { max-width: none; }
+
+/* Questions */
+.cc-q { border: 0; margin: 0; padding: 18px 0 20px; border-top: 1px solid var(--hair); min-width: 0; max-width: 820px; }
+.cc-q:first-of-type { border-top: 0; padding-top: 0; }
+.cc-q legend { float: left; width: 100%; font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.25; padding: 0; margin: 0 0 10px; max-width: 60ch; }
+.cc-q legend + * { clear: both; }
+.cc-q .hint { color: var(--muted); font-size: 16px; margin: -6px 0 12px; max-width: 64ch; }
+.cc-occ .hint { display: block; margin-top: -6px; }
+.cc-q.missing { box-shadow: inset 4px 0 0 var(--blue); padding-left: 14px; }
+.cc-q.missing legend { color: var(--blue); }
+.cc-q.missing legend::after { content: " (answer needed)"; font-family: var(--mono); font-size: 12px; font-weight: 400; }
+.cc-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.cc-opts.long { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.cc-opt { position: relative; }
+.cc-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.cc-opt span { display: block; height: 100%; padding: 8px 14px; border: 1px solid var(--rule); background: var(--paper); font-size: 16px; line-height: 1.35; cursor: pointer; }
+.cc-opt input[type=checkbox] + span::before { content: ""; display: inline-block; width: 11px; height: 11px; border: 1px solid var(--rule); margin-right: 9px; vertical-align: 0; }
+.cc-opt input:hover + span { background: var(--sheet); }
+.cc-opt input:checked + span { background: var(--blue); border-color: var(--blue); color: #fff; }
+.cc-opt input[type=checkbox]:checked + span::before { background: var(--yellow); border-color: var(--yellow); }
+.cc-opt input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+/* Occupation search */
+.cc-occ { position: relative; max-width: 620px; }
+.cc-occ input { width: 100%; font: inherit; font-size: 17px; padding: 10px 12px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+.cc-occ input:focus { outline: 3px solid var(--yellow); outline-offset: 1px; }
+.cc-occ ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule); border-top: 0; max-height: 280px; overflow-y: auto; background: var(--paper); }
+.cc-occ li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; cursor: pointer; font-size: 16px; border-top: 1px solid var(--hair); }
+.cc-occ li:first-child { border-top: 0; }
+.cc-occ li small { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 2px; }
+.cc-occ li:hover, .cc-occ li.act { background: var(--yellow); color: var(--on-yellow); }
+.cc-occ li:hover small, .cc-occ li.act small { color: var(--on-yellow); }
+.cc-occ li.none { cursor: default; color: var(--muted); }
+.cc-occ li.none:hover { background: none; color: var(--muted); }
+.cc-occ .picked { margin: 8px 0 0; font-size: 16px; }
+.cc-occ .picked b { font-weight: 700; }
+
+.cc-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.cc-actions .btn { cursor: pointer; }
+.cc-actions .note { color: var(--muted); font-size: 16px; }
+.cc-error { color: var(--ink); background: var(--yellow); padding: 6px 10px; font-size: 16px; }
+.cc-error:empty { display: none; }
+
+.cc-q .legend { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.25; margin: 0 0 10px; max-width: 60ch; }
+.cc-q.missing .legend { color: var(--blue); }
+.cc-q.missing .legend::after { content: " (answer needed)"; font-family: var(--mono); font-size: 12px; font-weight: 400; }
+.cc-num { display: inline-flex; align-items: stretch; border: 1px solid var(--rule); background: var(--paper); }
+.cc-num span { padding: 9px 10px; border-right: 1px solid var(--hair); color: var(--muted); }
+.cc-num input { width: 12ch; font: inherit; font-size: 17px; padding: 9px 10px; border: 0; background: transparent; color: var(--ink); }
+.cc-num:focus-within { outline: 3px solid var(--yellow); outline-offset: 1px; }
+.cc-sec { padding: 26px 0 4px; border-top: 1px solid var(--rule); max-width: 820px; }
+.cc-sec h3 { font-size: 24px; margin: 0 0 4px; }
+
+/* Results */
+.cc-summary { width: 100%; border-collapse: collapse; margin: 4px 0 30px; border: 1px solid var(--rule); background: var(--paper); }
+.cc-summary th, .cc-summary td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--hair); vertical-align: baseline; }
+.cc-summary th { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); width: 32%; }
+.cc-summary td { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.2; }
+.cc-summary td.na { font-family: var(--body); font-weight: 400; font-size: 16px; color: var(--muted); }
+.cc-summary tr:last-child th, .cc-summary tr:last-child td { border-bottom: 0; }
+
+.cc-result { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; padding: 26px 0; border-top: 1px solid var(--rule); }
+.cc-result.wide { grid-template-columns: 1fr; gap: 18px; }
+.cc-result h3 { font-size: 24px; margin: 0 0 4px; grid-column: 1 / -1; }
+.cc-ladder { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule); background: var(--paper); }
+.cc-ladder li { display: grid; grid-template-columns: 52px 1fr; padding: 9px 12px; border-top: 1px solid var(--hair); font-size: 16px; color: var(--muted); }
+.cc-ladder li:first-child { border-top: 0; }
+.cc-ladder li i { font-style: normal; font-family: var(--mono); font-size: 12px; padding-top: 3px; }
+.cc-ladder li.you { background: var(--yellow); color: var(--on-yellow); font-weight: 700; }
+.cc-ladder li.you::after { content: "You"; grid-column: 2; font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .06em; }
+.cc-desc p { margin: 0 0 12px; max-width: 52ch; }
+.cc-desc .big { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.15; margin-bottom: 10px; }
+
+.cc-wright { overflow-x: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 16px; align-items: start; }
+.cc-wright table { width: 100%; border-collapse: collapse; background: var(--paper); font-size: 14px; line-height: 1.3; }
+.cc-wright caption { text-align: left; font-family: var(--mono); font-size: 12px; color: var(--muted); padding-bottom: 6px; }
+.cc-wright th, .cc-wright td { border: 1px solid var(--rule); padding: 8px; text-align: center; vertical-align: middle; }
+.cc-wright th { font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--muted); background: var(--sheet); }
+.cc-wright td { color: var(--muted); }
+.cc-wright td.you { background: var(--yellow); color: var(--on-yellow); font-weight: 700; }
+
+.cc-curve { border: 1px solid var(--rule); background: var(--paper); }
+.cc-curve svg { display: block; width: 100%; height: auto; }
+.cc-curve .area { fill: var(--flow); stroke: none; }
+.cc-curve .line { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.cc-curve .axis { stroke: var(--ink); stroke-width: 1; }
+.cc-curve .mean { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.cc-curve .you-line { stroke: var(--blue); stroke-width: 3; }
+.cc-curve text { font-family: var(--mono); font-size: 12px; fill: var(--muted); }
+.cc-curve text.you { fill: var(--blue); font-weight: 500; }
+
+.cc-money { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; }
+.cc-money + .cc-money { padding-top: 22px; border-top: 1px solid var(--hair); }
+.cc-curve .band { fill: var(--flow); }
+.cc-mini { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; background: var(--paper); border: 1px solid var(--rule); }
+.cc-mini th, .cc-mini td { padding: 6px 10px; border-bottom: 1px solid var(--hair); text-align: left; font-weight: 400; }
+.cc-mini td { text-align: right; font-family: var(--mono); font-size: 13px; }
+.cc-mini tr:last-child th, .cc-mini tr:last-child td { font-weight: 700; border-bottom: 0; }
+.cc-source { grid-column: 1 / -1; font-size: 14px; color: var(--muted); margin: 0; max-width: 90ch; }
+.cc-empty { color: var(--muted); padding: 12px 14px; border: 1px dashed var(--muted); max-width: 60ch; }
+
+.cc-about { border-top: 1px solid var(--rule); margin-top: 32px; }
+.cc-about-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; }
+.cc-about-grid p { max-width: 64ch; margin: 0 0 14px; }
+.cc-about-grid .meta { margin-bottom: 4px; }
+
+@media (max-width: 860px) {
+  .cc-panel { padding: 20px 16px 24px; }
+  .cc-result, .cc-about-grid, .cc-wright, .cc-money { grid-template-columns: 1fr; }
+  .cc-summary th { width: 42%; }
+  .cc-summary td { font-size: 18px; }
+}
+</style>
+<main class="container cc">
+  <div class="page-head">
+    <h1>Class Calculator</h1>
+    <p>Answer the survey questions behind five measures of social class, plus free school meals and income and wealth, and see where each one places you. The same person can land in very different places depending on how class is defined.</p>
+    <p class="meta">T. V. Gunten and S. Oatley, University of Edinburgh, 2023 / CC BY-SA / <a href="https://github.com/EOSSCC/Class-Calculator">source code</a></p>
+  </div>
+
+  <nav class="cc-steps" id="cc-steps" aria-label="Calculator steps"></nav>
+
+  <section class="cc-panel" id="cc-panel" tabindex="-1" aria-live="polite"></section>
+
+  <section class="section cc-about" id="about">
+    <div class="section-title"><h2>About the calculator</h2></div>
+    <div class="cc-about-grid">
+      <div>
+        <p>The Class Calculator was built at the University of Edinburgh to show open research practice by recreating the Great British Class Survey, and grew into a teaching tool for learning how different class schemas are measured. Each measure asks its own questions and applies its own rules, which is why the results differ.</p>
+        <p>The original app was written in R with Shiny. This version runs entirely in your browser and nothing you enter is sent anywhere. The class rules are the same: the BBC Classic and neo-Marxian rules are translated line by line from the R code, and the NS-SEC, RGSC and CAMSIS results come from tables generated by running the original R functions on every possible combination of answers. The free school meals and income and wealth measures were added for this version; they apply current rules and compare your answers with published official statistics, and no survey data is used.</p>
+      </div>
+      <div>
+        <p class="meta">Questions, errors or ideas</p>
+        <p><a href="mailto:qtznoat@ucl.ac.uk">qtznoat@ucl.ac.uk</a></p>
+        <div class="chips"><a class="chip" href="https://github.com/EOSSCC/Class-Calculator">R source code</a><a class="chip guide" href="../papers/guide-measuring-social-class.html">Guide to class measures</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../projects/class-calculator-data.js"></script>
+<script src="../projects/class-calculator-logic.js"></script>
+<script>
+(() => {
+  const D = window.CC_DATA, L = CCLogic;
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // ---------- The five measures and their questions ----------
+  const SOCIAL = [["Secretary", 47.49], ["Nurse", 36.78], ["Teacher", 76.46], ["Cleaner", 10.73], ["University lecturer", 85.30], ["Artist", 42.95], ["Electrician", 24.44], ["Office manager", 59.30], ["Solicitor", 75.12], ["Farm worker", 14.17], ["Chief executive", 70.82], ["Software designer", 51.48], ["Call centre worker", 27.96], ["Postal worker", 23.06], ["Scientist", 68.77], ["Lorry driver", 14.50], ["Accountant", 57.50], ["Shop assistant", 31.32]];
+  const HIGHBROW = ["Go to stately homes", "Go to the opera", "Listen to jazz", "Go to the theatre", "Go to museums or galleries", "Listen to classical music", "Do arts and crafts", "Watch dance or ballet"];
+  const EMERGING = ["Listen to rock or indie", "Go to gigs", "Play video games", "Watch sports", "Exercise or go to the gym", "Use Facebook or Twitter", "Socialise at home", "Listen to hip-hop or rap"];
+  const yesNo = [["Yes", 1], ["No", 2]];
+
+  const MEASURES = {
+    gbcs: {
+      name: "BBC Classic",
+      blurb: "The online version of the Great British Class Survey, which combines economic, social and cultural capital into seven classes.",
+      ref: ["Savage et al. 2013", "https://doi.org/10.1177/0038038513481128"],
+      lede: "Questions on your income, wealth, who you know and what you do in your spare time.",
+      questions: [
+        { id: "income", type: "radio", q: "What is your annual household income after tax?", hint: "Total income for you and any spouse or partner.", opts: [["Under £10k", 0.08], ["£10k to £25k", 0.175], ["£25k to £50k", 0.375], ["£50k to £100k", 0.6], ["Over £100k", 1]] },
+        { id: "home", type: "radio", q: "Do you own or rent your home?", opts: [["Own", 1], ["Rent", 0]] },
+        { id: "homevalue", type: "radio", optional: true, show: a => a.home == 1, q: "What is the value of all property you own or have a mortgage on?", hint: "Including property owned by a spouse or partner. Optional: the survey asks this, but the calculator’s rules don’t use it.", opts: [["Under £125k", 1], ["£125k to £250k", 2], ["£250k to £500k", 3], ["Over £500k", 4]] },
+        { id: "savings", type: "radio", q: "How much do you have in savings?", hint: "Pensions, shares, ISAs and so on.", opts: [["None", 0], ["Up to £10k", 0.05], ["£10k to £25k", 0.1], ["£25k to £50k", 0.2], ["£50k to £100k", 0.4], ["Over £100k", 1]] },
+        { id: "social", type: "check", q: "Which of these people do you know socially?", hint: "Select everyone you know.", opts: SOCIAL },
+        { id: "culture", type: "check", q: "Which of these do you do sometimes or often?", hint: "Select all that apply.", opts: HIGHBROW.map(t => [t, "h"]).concat(EMERGING.map(t => [t, "e"])) }
+      ]
+    },
+    wright: {
+      name: "Neo-Marxian simplified",
+      blurb: "A simplified version of Erik Olin Wright’s class schema, built on ownership, organisational authority and skills. Developed for the Class Calculator, and usable in statistical analysis.",
+      lede: "Questions on ownership, decision making, supervision and skills at work.",
+      questions: [
+        { id: "SelfEmployments", type: "radio", q: "Are you employed by someone else, or self-employed?", opts: [["Employed", 1], ["Self-employed", 2]] },
+        { id: "WNoEs", type: "radio", show: a => a.SelfEmployments == 2, q: "About how many people are employed in this business on a permanent basis?", hint: "Count yourself.", opts: [["1", 1], ["2 to 10", 2], ["More than 10", 3]] },
+        { id: "D1s", type: "radio", q: "Do you take part in making, or giving advice on, policy decisions in your workplace?", opts: yesNo },
+        { id: "D2as", type: "radio", show: a => a.D1s == 1, q: "Are you personally involved in any of these decisions, including giving advice on them?", hint: "Changing the number of people employed, the products or services offered, the pace of work or working procedures, the budget, or general policy.", opts: yesNo },
+        { id: "D2a1s", type: "radio", show: a => a.D1s == 1 && a.D2as == 1, q: "How do you usually take part in these decisions?", opts: [["I make the decision on my own authority", 1], ["As a voting member of a group that makes the decision", 2], ["I make the decision, subject to approval", 3], ["I advise the person who makes the decision", 4]], long: true },
+        { id: "C1s", type: "radio", q: "As an official part of your job, do you supervise other employees or tell them what work to do?", opts: yesNo },
+        { id: "C2s", type: "radio", show: a => a.C1s == 1, q: "How many people do you directly supervise?", opts: [["1", 1], ["More than 1", 2]] },
+        { id: "C3s", type: "radio", show: a => a.C1s == 1 && a.C2s == 2, q: "Do any of the people you supervise have people under them?", opts: yesNo },
+        { id: "C3as", type: "radio", show: a => a.C1s == 1 && a.C2s == 2, q: "Are you directly responsible for any of these?", hint: "Deciding the tasks your subordinates do; deciding the procedures, tools or materials they use; or deciding how fast or how long they work, or how much work they must get done.", opts: yesNo },
+        { id: "C4as", type: "radio", show: a => a.C1s == 1 && a.C2s == 2, q: "Do you have any influence over sanctions for the people you supervise?", hint: "Granting or blocking a pay rise or promotion, firing or suspending someone, or issuing a formal warning.", opts: yesNo },
+        { id: "H1s", type: "radio", show: a => a.SelfEmployments == 1, q: "Which best describes your position in your organisation?", opts: [["Managerial", 1], ["Supervisory", 2], ["Non-management", 3]] },
+        { id: "O1s", type: "radio", q: "Which group best describes your occupation?", opts: [["Professionals", 1], ["Professors", 2], ["Managers", 3], ["School teachers", 4], ["Craft workers", 5], ["Technicians", 6], ["Sales", 7], ["Clerical", 8], ["Manual, non-craft", 9]] },
+        { id: "E1s", type: "radio", q: "What is your highest level of education?", opts: [["BA or higher", 1], ["Below BA", 2]] },
+        { id: "B1s", type: "radio", show: a => a.SelfEmployments == 1, q: "Does your job require you to design important parts of your own work and put your ideas into practice?", opts: yesNo }
+      ]
+    },
+    nssec: {
+      name: "NS-SEC",
+      blurb: "The National Statistics Socio-economic Classification, the UK’s official measure. It classifies occupations by their employment relations and conditions.",
+      ref: ["Williams 2017", "https://doi.org/10.1177/0950017016653087"],
+      lede: "Questions on your employment status, workplace size, supervision and occupation.",
+      questions: [
+        { id: "Employed", type: "radio", q: "Do you work as an employee, or are you self-employed?", opts: [["Employee", 1], ["Self-employed with employees", 2], ["Self-employed without employees", 3]] },
+        { id: "NoEmployees", type: "radio", q: "How many people worked for your employer at the place where you worked?", hint: "If you are self-employed, count the people who work for you.", opts: [["1 to 24", 1], ["25 to 499", 2], ["500 or more", 3], ["None", 4]] },
+        { id: "Supervisory", type: "radio", q: "In your job, do you have formal responsibility for supervising the work of other employees?", opts: yesNo },
+        { id: "IdSoc", type: "occ" }
+      ]
+    },
+    rgsc: {
+      name: "RGSC",
+      blurb: "The Registrar General’s Social Classes, used in British surveys and censuses for much of the 20th century before NS-SEC replaced it.",
+      ref: ["Rose 1995", "https://sru.soc.surrey.ac.uk/SRU9.html"],
+      lede: "Questions on your employment status and occupation.",
+      questions: [
+        { id: "SEStatus", type: "radio", q: "What is your employment status?", opts: [["Self-employed with 25 or more employees", 1], ["Self-employed with 1 to 24 employees", 2], ["Self-employed without employees", 3], ["Manager of 25 or more employees", 4], ["Manager of 1 to 24 employees", 5], ["Supervisor", 6], ["Employee", 7]], long: true },
+        { id: "SEGSoc", type: "occ" }
+      ]
+    },
+    camsis: {
+      name: "CAMSIS",
+      blurb: "A scale of social interaction and stratification. Each occupation’s score reflects its position in the national pattern of social interaction, rather than a set of classes.",
+      ref: ["Lambert 2018", "https://www.camsis.stir.ac.uk/"],
+      lede: "Questions on your sex, employment status and occupation. CAMSIS scores differ for men and women because they are built from patterns of marriage and partnership.",
+      questions: [
+        { id: "Sex", type: "radio", q: "What is your sex?", opts: [["Male", 1], ["Female", 2]] },
+        { id: "EStatus", type: "radio", q: "What is your employment status?", opts: [["Self-employed with 10 or more employees", 1], ["Self-employed with 1 to 9 employees", 2], ["Self-employed without employees", 3], ["Supervisor or manager", 4], ["Employee", 5]], long: true },
+        { id: "CAMSISSoc", type: "occ" }
+      ]
+    }
+  };
+  const S = L.CC_STATS;
+  const gbp = n => (n < 0 ? "−£" : "£") + Math.abs(Math.round(n)).toLocaleString("en-GB");
+  MEASURES.fsm = {
+    name: "Free school meals",
+    kind: "Background measure",
+    blurb: "The most widely used indicator of disadvantage in education research. Asks whether you were eligible as a pupil, and checks what a child in your household would get in England today.",
+    ref: ["GSS harmonised standard", S.sebStandard.url],
+    lede: "The first question is the standard socio-economic background question used across government. The rest are optional and check today’s rules for a child at a state-funded school in England.",
+    questions: [
+      { id: "fsmRetro", type: "radio", q: "If you finished school after 1980, were you eligible for free school meals at any time between the ages of 11 and 16?", opts: [["Yes", 1], ["No", 2], ["Not applicable (finished school before 1980, or went to school overseas)", 3], ["I don’t know", 4]], long: true },
+      { id: "fsmChild", type: "radio", q: "Do you have a child at a state-funded school in England?", hint: "Answer No to skip the eligibility check.", opts: [["Yes", 1], ["No", 2]] },
+      { id: "fsmYear", type: "radio", show: a => a.fsmChild == 1, q: "Which year group are they in?", hint: "If you have more than one child at school, answer for the youngest.", opts: [["Reception to Year 2", 1], ["Year 3 or above", 2]] },
+      { id: "fsmUC", type: "radio", show: a => a.fsmChild == 1, q: "Does your household receive Universal Credit?", opts: [["Yes", 1], ["No", 2]] },
+      { id: "fsmEarn", type: "radio", show: a => a.fsmChild == 1 && a.fsmUC == 1, q: `Are your household’s annual net earnings £${S.fsm.earningsCap.toLocaleString("en-GB")} or less?`, hint: "Take-home pay from work after tax, not counting any benefits.", opts: [["Yes", 1], ["No", 2], ["Not sure", 3]] },
+      { id: "fsmOther", type: "radio", show: a => a.fsmChild == 1 && a.fsmUC == 2, q: "Does your household receive any of these?", hint: "Income Support, income-based Jobseeker’s Allowance, income-related Employment and Support Allowance, the guarantee element of Pension Credit, or support under Part VI of the Immigration and Asylum Act 1999.", opts: [["Yes", 1], ["No", 2]] }
+    ]
+  };
+  MEASURES.money = {
+    name: "Income and wealth",
+    kind: "Economic measure",
+    blurb: "Places your household’s income and wealth against the UK distribution, using the same adjustments as official poverty and wealth statistics.",
+    ref: ["DWP HBAI and ONS WAS", S.hbai.url],
+    lede: "Income is adjusted for household size, before and after housing costs, as in official poverty statistics. The wealth questions are optional; leave any you don’t know blank.",
+    questions: [
+      { id: "n14", type: "radio", q: "How many people aged 14 or over live in your household, including you?", opts: [["1", 1], ["2", 2], ["3", 3], ["4", 4], ["5", 5], ["6 or more", 6]] },
+      { id: "n13", type: "radio", q: "How many children aged 13 or under live in your household?", opts: [["None", 0], ["1", 1], ["2", 2], ["3", 3], ["4", 4], ["5 or more", 5]] },
+      { id: "period", type: "radio", q: "Which period will you give income and housing costs for?", opts: [["Per week", 1], ["Per month", 2], ["Per year", 3]] },
+      { id: "netIncome", type: "num", q: "What is your household’s total income after tax?", hint: "Everyone’s take-home pay, benefits, pensions and any other income, after income tax and National Insurance." },
+      { id: "housing", type: "num", q: "What are your household’s housing costs?", hint: "Rent (before any housing support), mortgage interest but not capital repayments, water rates, service charges, ground rent and buildings insurance. Enter 0 if you have none." },
+      { id: "secW", type: "section", title: "Wealth (optional)", text: "Your household’s assets and debts today. Rough estimates are fine." },
+      { id: "propVal", type: "num", optional: true, q: "Value of any property you own", hint: "Your home and any other property or land." },
+      { id: "mortgage", type: "num", optional: true, q: "Mortgages outstanding on that property" },
+      { id: "savings", type: "num", optional: true, q: "Savings and investments", hint: "Bank and savings accounts, ISAs, shares, bonds." },
+      { id: "debts", type: "num", optional: true, q: "Other debts", hint: "Credit cards, loans, overdrafts, money owed on cars. Not student loans or mortgages." },
+      { id: "pension", type: "num", optional: true, q: "Value of private pensions", hint: "Current pot value of workplace and personal pensions. Leave blank if you don’t know; state pension is not included." },
+      { id: "physical", type: "num", optional: true, q: "Value of possessions", hint: "Vehicles, household contents, collectables." }
+    ]
+  };
+  const ORDER = ["gbcs", "wright", "nssec", "rgsc", "camsis", "fsm", "money"];
+
+  // ---------- Result descriptions (from the original app) ----------
+  const GBCS_DESC = {
+    "Elite": "The wealthiest and most privileged group in the UK.",
+    "Established Middle Class": "The most gregarious class group, and the second wealthiest.",
+    "Technical Middle Class": "A small, distinctive and prosperous new class group.",
+    "New Affluent Workers": "A sociable group with many cultural interests, sitting in the middle of all the groups for wealth.",
+    "Traditional Working Class": "Scores low on economic, social and cultural capital, but has some financial security.",
+    "Emergent Service Sector": "Financially insecure, with low savings and house values, but high social and cultural capital.",
+    "Precariat": "The poorest and most deprived class group, scoring low on economic, social and cultural capital."
+  };
+  const WRIGHT_DESC = {
+    "Bourgeoisie": "Owns enough capital to hire workers and not work.",
+    "Small Employers": "Owns enough capital to hire workers, but must also work.",
+    "Petty Bourgeoisie": "Owns enough capital to work for themselves, but not to hire workers.",
+    "Expert Managers": "Owns no capital; high organisational assets and high skill or credential assets.",
+    "Expert Supervisors": "Owns no capital; average organisational assets and high skill or credential assets.",
+    "Expert Non-Managers": "Owns no capital; low organisational assets and high skill or credential assets.",
+    "Semi-Credentialled Managers": "Owns no capital; high organisational assets and average skill or credential assets.",
+    "Semi-Credentialled Supervisors": "Owns no capital; average organisational assets and average skill or credential assets.",
+    "Semi-Credentialled Workers": "Owns no capital; low organisational assets and average skill or credential assets.",
+    "Uncredentialled Managers": "Owns no capital; high organisational assets and low skill or credential assets.",
+    "Uncredentialled Supervisors": "Owns no capital; average organisational assets and low skill or credential assets.",
+    "Uncredentialled Workers": "Owns no capital; low organisational assets and low skill or credential assets."
+  };
+  const NSSEC = [
+    ["1.1", "Large employers and higher managerial and administrative occupations", "Employers of 25 or more people who delegate managerial work, or positions with a service relationship to the employer that involve general planning."],
+    ["1.2", "Higher professional occupations", "Positions covering all types of higher professional work, whether held by employers, the self-employed or employees."],
+    ["2", "Lower managerial, administrative and professional occupations", "Positions with a weaker form of service relationship. These employees usually plan and supervise work for the employer under the direction of senior managers."],
+    ["3", "Intermediate occupations", "Positions in between on employment regulation, combining parts of the service relationship and the labour contract."],
+    ["4", "Small employers and own account workers", "People other than professionals who employ others and so have some control over them, or self-employed people with no employees."],
+    ["5", "Lower supervisory and technical occupations", "Positions with a modified labour contract that involve formal, immediate supervision of others in similar work."],
+    ["6", "Semi-routine occupations", "Positions regulated by a slightly modified labour contract, typically short term with a direct exchange of money for effort."],
+    ["7", "Routine occupations", "Positions with the least need for employee discretion, regulated by a basic labour contract."]
+  ];
+  const RGSC = [["10", "I", "Professional occupations"], ["20", "II", "Managerial and technical occupations"], ["31", "IIIN", "Skilled non-manual occupations"], ["32", "IIIM", "Skilled manual occupations"], ["40", "IV", "Partly skilled occupations"], ["50", "V", "Unskilled occupations"], ["60", "", "Armed forces"]];
+  const NO_RULE = "The original calculator has no rule for this combination of answers, so it can’t place you. Check your employment answers, or try the closest n.e.c. occupation.";
+
+  // ---------- State ----------
+  const state = { selected: new Set(), step: "choose", answers: {}, results: {} };
+  ORDER.forEach(k => (state.answers[k] = {}));
+  let lastOcc = null; // reuse the occupation across NS-SEC, RGSC and CAMSIS
+  const socName = Object.fromEntries(D.soc.map(([l, c]) => [c, l]));
+
+  const steps = () => ["choose", ...ORDER.filter(k => state.selected.has(k)), "results"];
+  const stepLabel = s => s === "choose" ? "Choose measures" : s === "results" ? "Your results" : MEASURES[s].name;
+
+  function renderSteps() {
+    $("#cc-steps").innerHTML = steps().map(s =>
+      `<button type="button" data-step="${s}" class="${s === state.step ? "on" : ""} ${state.results[s] ? "done" : ""}" ${s === state.step ? 'aria-current="step"' : ""}>${stepLabel(s)}</button>`).join("");
+  }
+  $("#cc-steps").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(b.dataset.step); });
+
+  function go(step, focus = true) {
+    if (step !== "choose" && step !== "results" && !state.selected.has(step)) step = "choose";
+    state.step = step;
+    renderSteps();
+    const p = $("#cc-panel");
+    if (step === "choose") renderChoose(p);
+    else if (step === "results") renderResults(p);
+    else renderMeasure(p, step);
+    if (focus) { p.focus({ preventScroll: true }); if (p.getBoundingClientRect().top < 0) p.scrollIntoView({ behavior: "smooth" }); }
+  }
+
+  // ---------- Step 1 ----------
+  function renderChoose(p) {
+    p.innerHTML = `<h2>Choose measures</h2>
+      <p class="cc-lede">Pick the measures you want to try. The first five are social class schemas; the last two are the background and economic measures researchers often use alongside them. Each has its own short set of questions.</p>
+      <div class="cc-pick">${ORDER.map(k => { const m = MEASURES[k], on = state.selected.has(k);
+        return `<label class="${on ? "on" : ""}"><input type="checkbox" value="${k}" ${on ? "checked" : ""}><b>${m.name}</b>${m.kind ? `<em>${m.kind}</em>` : ""}<span>${m.blurb}</span>${m.ref ? `<a href="${m.ref[1]}">${m.ref[0]}</a>` : ""}</label>`; }).join("")}</div>
+      <div class="cc-actions"><button type="button" class="btn primary" id="cc-start">Start the questions</button><button type="button" class="btn" id="cc-all">Select all</button><span class="cc-error" id="cc-err" role="alert"></span></div>`;
+    p.querySelectorAll(".cc-pick input").forEach(i => i.addEventListener("change", () => {
+      i.checked ? state.selected.add(i.value) : state.selected.delete(i.value);
+      i.closest("label").classList.toggle("on", i.checked); renderSteps(); $("#cc-err").textContent = "";
+    }));
+    $("#cc-all").onclick = () => { ORDER.forEach(k => state.selected.add(k)); go("choose", false); };
+    $("#cc-start").onclick = () => {
+      if (!state.selected.size) { $("#cc-err").textContent = "Select at least one measure to start."; return; }
+      go(steps()[1]);
+    };
+  }
+
+  // ---------- Question panels ----------
+  function optHTML(q, k) {
+    const a = state.answers[k][q.id];
+    const type = q.type === "check" ? "checkbox" : "radio";
+    return `<div class="cc-opts ${q.long || q.opts.length > 8 ? "long" : ""}">${q.opts.map(([label, val], idx) => {
+      const checked = q.type === "check" ? (a || []).includes(idx) : a != null && a == val;
+      return `<label class="cc-opt"><input type="${type}" name="${k}-${q.id}" value="${q.type === "check" ? idx : val}" ${checked ? "checked" : ""}><span>${esc(label)}</span></label>`;
+    }).join("")}</div>`;
+  }
+  function occHTML(q, k) {
+    const v = state.answers[k][q.id];
+    return `<div class="cc-occ" data-id="${q.id}">
+      <label class="hint" for="${k}-${q.id}-s">Type part of your job title. If you can’t find it, type “n.e.c.” to see the general groups and pick the closest.</label>
+      <input type="search" id="${k}-${q.id}-s" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="${k}-${q.id}-l" aria-autocomplete="list" placeholder="Search SOC 2010 occupations">
+      <ul id="${k}-${q.id}-l" role="listbox" hidden></ul>
+      <p class="picked" aria-live="polite">${v ? `Selected: <b>${esc(socName[v])}</b> <span class="mono">SOC ${v}</span>` : "No occupation selected yet."}</p></div>`;
+  }
+
+  function renderMeasure(p, k) {
+    const m = MEASURES[k];
+    const next = steps()[steps().indexOf(k) + 1];
+    // carry a previously chosen occupation over to this measure
+    m.questions.forEach(q => { if (q.type === "occ" && state.answers[k][q.id] == null && lastOcc) state.answers[k][q.id] = lastOcc; });
+    p.innerHTML = `<h2>${m.name}</h2><p class="cc-lede">${m.lede}</p>
+      <form novalidate>${m.questions.map(q => q.type === "occ"
+        ? `<fieldset class="cc-q" data-q="${q.id}"><legend>What is your occupation?</legend>${occHTML(q, k)}</fieldset>`
+        : q.type === "section" ? `<div class="cc-sec" data-q="${q.id}"><h3>${esc(q.title)}</h3><p class="hint">${esc(q.text)}</p></div>`
+        : q.type === "num" ? `<div class="cc-q cc-numq" data-q="${q.id}" role="group" aria-labelledby="${k}-${q.id}-l"><p class="legend" id="${k}-${q.id}-l">${esc(q.q)}</p>${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : ""}<label class="cc-num"><span aria-hidden="true">£</span><input type="text" inputmode="decimal" name="${k}-${q.id}" aria-labelledby="${k}-${q.id}-l" value="${state.answers[k][q.id] != null ? state.answers[k][q.id] : ""}" autocomplete="off"></label></div>`
+        : `<fieldset class="cc-q" data-q="${q.id}"><legend>${esc(q.q)}</legend>${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : ""}${optHTML(q, k)}</fieldset>`).join("")}
+      <div class="cc-actions"><button type="submit" class="btn primary">${next === "results" ? "See my results" : "Next: " + MEASURES[next].name}</button><span class="cc-error" role="alert"></span></div></form>`;
+    const form = $("form", p);
+    form.addEventListener("change", e => { readForm(form, k); applyShow(form, k); const f = e.target.closest(".cc-q"); if (f) f.classList.remove("missing"); });
+    p.querySelectorAll(".cc-occ").forEach(el => wireOcc(el, k));
+    applyShow(form, k);
+    form.addEventListener("submit", e => {
+      e.preventDefault(); readForm(form, k);
+      const bad = visibleQs(k).filter(q => q.type === "num" && state.answers[k][q.id + "_bad"]);
+      const miss = visibleQs(k).filter(q => !q.optional && q.type !== "check" && q.type !== "section" && state.answers[k][q.id] == null).concat(bad);
+      form.querySelectorAll(".cc-q").forEach(f => f.classList.toggle("missing", miss.some(q => q.id === f.dataset.q)));
+      if (miss.length) { const nb = bad.length, nm = miss.length - nb;
+        $(".cc-error", form).textContent = [nm ? `${nm} question${nm > 1 ? "s" : ""} still need${nm > 1 ? "" : "s"} an answer.` : "", nb ? `Enter amounts as numbers, for example 2500.` : ""].filter(Boolean).join(" "); form.querySelector(".cc-q.missing").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      state.results[k] = compute(k);
+      go(next);
+    });
+  }
+  const visibleQs = k => MEASURES[k].questions.filter(q => !q.show || q.show(state.answers[k]));
+  function applyShow(form, k) {
+    MEASURES[k].questions.forEach(q => { form.querySelector(`[data-q="${q.id}"]`).hidden = !!(q.show && !q.show(state.answers[k])); });
+  }
+  function readForm(form, k) {
+    const a = state.answers[k];
+    MEASURES[k].questions.forEach(q => {
+      if (q.type === "radio") { const c = form.querySelector(`input[name="${k}-${q.id}"]:checked`); a[q.id] = c ? Number(c.value) : null; }
+      if (q.type === "check") a[q.id] = [...form.querySelectorAll(`input[name="${k}-${q.id}"]:checked`)].map(i => Number(i.value));
+      if (q.type === "num") {
+        const raw = form.querySelector(`input[name="${k}-${q.id}"]`).value.replace(/[£,\s]/g, "");
+        const n = raw === "" ? null : Number(raw);
+        a[q.id + "_bad"] = raw !== "" && !(n >= 0);
+        a[q.id] = n >= 0 ? n : null;
+      }
+    });
+  }
+
+  // Occupation combobox
+  function wireOcc(el, k) {
+    const id = el.dataset.id, input = $("input", el), list = $("ul", el), picked = $(".picked", el);
+    let matches = [], act = -1;
+    const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); act = -1; };
+    const draw = () => {
+      const t = input.value.trim().toLowerCase();
+      if (!t) { close(); return; }
+      const words = t.split(/\s+/);
+      matches = D.soc.filter(([l, c]) => { const s = (l + " " + c).toLowerCase(); return words.every(w => s.includes(w)); }).slice(0, 60);
+      list.innerHTML = matches.length ? matches.map(([l, c], i) => `<li role="option" id="${k}-${id}-o${i}" data-i="${i}" class="${i === act ? "act" : ""}" aria-selected="${i === act}">${esc(l)}<small>${c}</small></li>`).join("")
+        : `<li class="none">No match. Try a shorter word, or “n.e.c.”</li>`;
+      list.hidden = false; input.setAttribute("aria-expanded", "true");
+      input.setAttribute("aria-activedescendant", act >= 0 ? `${k}-${id}-o${act}` : "");
+      const a = list.querySelector(".act"); if (a) a.scrollIntoView({ block: "nearest" });
+    };
+    const choose = i => {
+      const [l, c] = matches[i]; state.answers[k][id] = c; lastOcc = c;
+      picked.innerHTML = `Selected: <b>${esc(l)}</b> <span class="mono">SOC ${c}</span>`;
+      input.value = ""; close(); el.closest(".cc-q").classList.remove("missing");
+    };
+    input.addEventListener("input", () => { act = -1; draw(); });
+    input.addEventListener("keydown", e => {
+      if (list.hidden || !matches.length) return;
+      if (e.key === "ArrowDown") { act = Math.min(act + 1, matches.length - 1); draw(); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { act = Math.max(act - 1, 0); draw(); e.preventDefault(); }
+      else if (e.key === "Enter") { e.preventDefault(); choose(act >= 0 ? act : 0); }
+      else if (e.key === "Escape") close();
+    });
+    list.addEventListener("mousedown", e => { const li = e.target.closest("li[data-i]"); if (li) { e.preventDefault(); choose(+li.dataset.i); } });
+    input.addEventListener("blur", () => setTimeout(close, 120));
+  }
+
+  // ---------- Derivation ----------
+  function compute(k) {
+    const a = state.answers[k];
+    const vis = Object.fromEntries(visibleQs(k).map(q => [q.id, a[q.id]]));
+    if (k === "gbcs") {
+      const cult = (vis.culture || []).map(i => MEASURES.gbcs.questions[5].opts[i][1]);
+      const code = L.gbcs({ income: vis.income, home: vis.home, savings: vis.savings,
+        social: (vis.social || []).map(i => SOCIAL[i][1]), high: cult.filter(c => c === "h").length, emerging: cult.filter(c => c === "e").length });
+      return { value: code <= 7 ? L.GBCS_CLASSES[code - 1] : null };
+    }
+    if (k === "wright") return { value: L.wright(vis) };
+    if (k === "nssec") {
+      const v = D.nssec[vis.IdSoc][(vis.Employed - 1) * 8 + (vis.NoEmployees - 1) * 2 + (vis.Supervisory - 1)];
+      return { value: v == null ? null : String(v) };
+    }
+    if (k === "rgsc") { const v = D.rgsc[vis.SEGSoc][vis.SEStatus - 1]; return { value: v == null ? null : String(v) }; }
+    if (k === "camsis") { const v = D.camsis[vis.CAMSISSoc][(vis.Sex - 1) * 5 + (vis.EStatus - 1)]; return { value: v }; }
+    if (k === "fsm") return { value: { retro: vis.fsmRetro, now: L.fsmNow({ child: vis.fsmChild, uc: vis.fsmUC, earn: vis.fsmEarn, other: vis.fsmOther, year: vis.fsmYear }) } };
+    if (k === "money") {
+      const f = vis.period == 1 ? 1 : vis.period == 2 ? 12 / 52 : 1 / 52;
+      const inc = L.income(vis.netIncome * f, vis.housing * f, vis.n14, vis.n13);
+      const wk = ["propVal", "mortgage", "savings", "debts", "pension", "physical"];
+      const w = wk.some(x => vis[x] != null) ? L.wealth(Object.fromEntries(wk.map(x => [x, vis[x]]))) : null;
+      return { value: { inc, w, pensionGiven: vis.pension != null, physicalGiven: vis.physical != null } };
+    }
+  }
+
+  // ---------- Results ----------
+  function summaryText(k, v) {
+    if (k === "nssec") return `${v}: ${NSSEC.find(r => r[0] === v)[1]}`;
+    if (k === "rgsc") { const r = RGSC.find(r => r[0] === v); return (r[1] ? r[1] + ": " : "") + r[2]; }
+    if (k === "camsis") return `Score ${v.toFixed(2)}`;
+    if (k === "fsm") return FSM_RETRO[v.retro][0] + (v.now ? ` / child today: ${FSM_NOW[v.now][0]}` : "");
+    if (k === "money") return `${Math.round(v.inc.pctBHC)}% of UK median income` + (v.w ? ` / wealth ${WEALTH_BAND[v.w.band][0].toLowerCase()}` : "");
+    return v;
+  }
+  function renderResults(p) {
+    const sel = ORDER.filter(k => state.selected.has(k));
+    if (!sel.length) { p.innerHTML = `<h2>Your results</h2><p class="cc-lede">Choose at least one measure and answer its questions to see a result here.</p><div class="cc-actions"><button type="button" class="btn primary" id="cc-back">Choose measures</button></div>`; $("#cc-back").onclick = () => go("choose"); return; }
+    const rows = sel.map(k => { const r = state.results[k];
+      return `<tr><th scope="row">${MEASURES[k].name}</th>${!r ? `<td class="na">Not answered yet</td>` : r.value == null ? `<td class="na">No result for these answers</td>` : `<td>${esc(summaryText(k, r.value))}</td>`}</tr>`; }).join("");
+    p.innerHTML = `<h2>Your results</h2>
+      <p class="cc-lede">One set of circumstances, measured ${sel.length > 1 ? sel.length + " ways" : "one way"}. Each measure below shows where you sit, with yours highlighted.</p>
+      <table class="cc-summary"><tbody>${rows}</tbody></table>
+      ${sel.map(k => resultBlock(k)).join("")}
+      <div class="cc-actions"><button type="button" class="btn" id="cc-restart">Start again</button><span class="note">Your answers stay on this page and are not stored or sent anywhere.</span></div>`;
+    $("#cc-restart").onclick = () => { state.selected.clear(); state.results = {}; ORDER.forEach(k => (state.answers[k] = {})); lastOcc = null; go("choose"); };
+    p.querySelectorAll("[data-goto]").forEach(b => (b.onclick = () => go(b.dataset.goto)));
+  }
+  function resultBlock(k) {
+    const m = MEASURES[k], r = state.results[k];
+    const head = `<h3>${m.name}</h3>`;
+    if (!r) return `<div class="cc-result">${head}<p class="cc-empty">You haven’t answered these questions yet. <button type="button" class="btn" data-goto="${k}" style="margin-top:10px">Answer the ${m.name} questions</button></p></div>`;
+    if (r.value == null) return `<div class="cc-result">${head}<p class="cc-empty">${NO_RULE} <button type="button" class="btn" data-goto="${k}" style="margin-top:10px">Change my answers</button></p></div>`;
+    const v = r.value;
+    if (k === "gbcs") return `<div class="cc-result">${head}${ladder(L.GBCS_CLASSES.map(c => ["", c]), c => c[1] === v)}<div class="cc-desc"><p class="big">${v}</p><p>${GBCS_DESC[v]}</p></div></div>`;
+    if (k === "nssec") { const row = NSSEC.find(x => x[0] === v); return `<div class="cc-result">${head}${ladder(NSSEC.map(x => [x[0], x[1]]), x => x[0] === v)}<div class="cc-desc"><p class="big">${row[0]}: ${row[1]}</p><p>${row[2]}</p></div></div>`; }
+    if (k === "rgsc") { const row = RGSC.find(x => x[0] === v); return `<div class="cc-result">${head}${ladder(RGSC.map(x => [x[1], x[2]]), x => x[1] === row[2])}<div class="cc-desc"><p class="big">${row[1] ? "Class " + row[1] + ": " : ""}${row[2]}</p><p class="meta">RGSC code ${row[0]}</p></div></div>`; }
+    if (k === "wright") return `<div class="cc-result wide">${head}${wrightGrid(v)}<div class="cc-desc"><p class="big">${v}</p><p>${WRIGHT_DESC[v]}</p></div></div>`;
+    if (k === "fsm") return `<div class="cc-result">${head}${fsmBlock(v)}</div>`;
+    if (k === "money") return `<div class="cc-result wide">${head}${moneyBlock(v)}</div>`;
+    if (k === "camsis") {
+      const desc = v > 65 ? "Your CAMSIS score is above average: you are in the higher part of the distribution." : v < 35 ? "Your CAMSIS score is below average: you are in the lower part of the distribution." : "Your CAMSIS score is around the average: you fall in the middle of the distribution.";
+      return `<div class="cc-result">${head}<div class="cc-curve">${curve(v)}</div><div class="cc-desc"><p class="big">${v.toFixed(2)}</p><p>${desc}</p><p class="meta">Scores are shown against a normal distribution with mean 50 and standard deviation 15, as in the original calculator.</p></div></div>`;
+    }
+  }
+  const FSM_RETRO = {
+    1: ["Eligible as a pupil", "Eligibility for free school meals at secondary school is the standard indicator of childhood economic disadvantage in socio-economic background monitoring. The Social Mobility Commission uses around 15% as a national benchmark."],
+    2: ["Not eligible as a pupil", "You were not eligible for free school meals between 11 and 16. On its own this says little about advantage: most pupils are not eligible, and eligibility rules have changed many times."],
+    3: ["Not applicable", "Before 1980 school meals were not means-tested in the same way, and schools outside the UK have different systems, so this question can’t place you."],
+    4: ["Don’t know", "Many people don’t know whether they were eligible. In monitoring data these answers are usually set aside rather than counted as No."]
+  };
+  const FSM_NOW = {
+    targeted: ["Targeted FSM", "Free meals, plus pupil premium funding for the school and access to holiday activities. This is the group counted as disadvantaged in school funding and most research using pupil records."],
+    expanded: ["Expanded FSM", "Free meals only, under the September 2026 expansion to all Universal Credit households. Schools do not get pupil premium funding for this group, so check how any dataset you use records it."],
+    unsure: ["Targeted or expanded FSM", `Your child is entitled to free meals either way. Which group depends on whether household net earnings are at or below £${S.fsm.earningsCap.toLocaleString("en-GB")} a year, which decides pupil premium funding.`],
+    uifsm: ["Universal infant FSM only", "Every child in Reception to Year 2 at a state-funded school in England gets free lunches, whatever the family’s income. Your child would not be eligible for benefits-related FSM."],
+    none: ["Not eligible", "Your household doesn’t meet the benefits-related criteria. Some areas run their own wider schemes, such as free meals for all primary pupils in London."]
+  };
+  const INC_BAND = {
+    below50: "Below 50% of the median: deep relative low income",
+    below60: "Below 60% of the median: relative low income (the official poverty line)",
+    below70: "Between 60% and 70% of the median: just above the poverty line",
+    belowMedian: "Between 70% of the median and the median",
+    aboveMedian: "Above the UK median"
+  };
+  const WEALTH_BAND = {
+    belowMedian: ["Below the median", "Less wealth than half of households in Great Britain."],
+    aboveMedian: ["Above the median", "More wealth than half of households, but below the wealthiest 10%."],
+    top10: ["In the top 10%", "Among the wealthiest 10% of households, but below the top 1%."],
+    top1: ["In the top 1%", "Among the wealthiest 1% of households in Great Britain."]
+  };
+  function fsmBlock(v) {
+    const now = v.now ? `<div><p class="meta">A child in your household today (England)</p>${ladder(["targeted", "expanded", "uifsm", "none"].map(x => ["", FSM_NOW[x][0], x]), it => it[2] === v.now || (v.now === "unsure" && (it[2] === "targeted" || it[2] === "expanded")))}<div class="cc-desc" style="margin-top:12px"><p class="big">${FSM_NOW[v.now][0]}</p><p>${FSM_NOW[v.now][1]}</p></div></div>` : "";
+    return `<div><p class="meta">You as a pupil</p><div class="cc-desc"><p class="big">${FSM_RETRO[v.retro][0]}</p><p>${FSM_RETRO[v.retro][1]}</p></div></div>${now}
+      <p class="cc-source">Sources: <a href="${S.sebStandard.url}">${S.sebStandard.label}</a>; <a href="${S.fsm.url}">${S.fsm.label}</a>.</p>`;
+  }
+  function moneyBlock(v) {
+    const i = v.inc, H = S.hbai, W = S.was;
+    let out = `<div class="cc-money"><div><p class="meta">Household income, adjusted for household size</p><div class="cc-curve">${incomeRuler(i)}</div></div>
+      <div class="cc-desc"><p class="big">${Math.round(i.pctBHC)}% of the UK median</p>
+      <p>Before housing costs your income is equivalent to <b>${gbp(i.bhc)} a week</b> for a couple with no children, against a UK median of ${gbp(H.medianBHC)}. ${INC_BAND[i.bandBHC]}.</p>
+      <p>After housing costs it is <b>${gbp(i.ahc)} a week</b> (${Math.round(i.pctAHC)}% of the ${gbp(H.medianAHC)} median). ${INC_BAND[i.bandAHC]}.</p></div></div>`;
+    if (v.w) {
+      const w = v.w;
+      out += `<div class="cc-money"><div><p class="meta">Household wealth</p><div class="cc-curve">${wealthRuler(w.total)}</div>
+        <table class="cc-mini"><tbody><tr><th>Property, net of mortgages</th><td>${gbp(w.property)}</td></tr><tr><th>Financial, net of debts</th><td>${gbp(w.financial)}</td></tr><tr><th>Private pensions</th><td>${v.pensionGiven ? gbp(w.pension) : "Not given"}</td></tr><tr><th>Possessions</th><td>${v.physicalGiven ? gbp(w.physical) : "Not given"}</td></tr><tr><th>Total</th><td>${gbp(w.total)}</td></tr></tbody></table></div>
+        <div class="cc-desc"><p class="big">${WEALTH_BAND[w.band][0]}</p><p>${WEALTH_BAND[w.band][1]} Median household wealth is ${gbp(W.median)}; the wealthiest 10% hold ${gbp(W.p90)} or more and the wealthiest 1% at least ${gbp(W.p99)}.</p>
+        <p>Without pensions your wealth is ${gbp(w.exPension)} (median ${gbp(W.medianExPension)}). Your net financial wealth is ${gbp(w.financial)} (median ${gbp(W.medianFinancial)}).</p>
+        ${v.pensionGiven ? "" : `<p class="meta">Pensions make up about a third of household wealth, so leaving them out will understate where you sit.</p>`}</div></div>`;
+    }
+    out += `<p class="cc-source">Sources: <a href="${H.url}">${H.label}</a>; <a href="${W.url}">${W.label}</a>. Your figures are today’s money compared with those periods, without adjusting for inflation since, so treat positions near a boundary as approximate.</p>`;
+    return out;
+  }
+  function incomeRuler(i) {
+    const W = 600, H = 180, l = 24, r = 24, max = 200, x = p => l + Math.max(0, Math.min(p, max)) / max * (W - l - r);
+    const track = (y, p, label) => `<text x="${l}" y="${y - 14}">${label}</text><line class="axis" x1="${l}" x2="${W - r}" y1="${y}" y2="${y}"/>
+      <rect class="band" x="${x(0)}" y="${y - 6}" width="${x(60) - x(0)}" height="12"/>
+      <line class="you-line" x1="${x(p)}" x2="${x(p)}" y1="${y - 11}" y2="${y + 11}"/><text class="you" x="${x(p)}" y="${y + 27}" text-anchor="${p > 175 ? "end" : p < 15 ? "start" : "middle"}">${p > max ? "over 200%" : Math.round(p) + "%"}</text>`;
+    let grid = "";
+    [0, 50, 100, 150, 200].forEach(p => (grid += `<text x="${x(p)}" y="${H - 6}" text-anchor="middle">${p}%</text>`));
+    grid += `<line class="mean" x1="${x(60)}" x2="${x(60)}" y1="24" y2="${H - 22}"/><text x="${x(60)}" y="16" text-anchor="middle">60% line</text>`;
+    grid += `<line class="mean" x1="${x(100)}" x2="${x(100)}" y1="24" y2="${H - 22}"/><text x="${x(100)}" y="16" text-anchor="middle">Median</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Your income is ${Math.round(i.pctBHC)}% of the UK median before housing costs and ${Math.round(i.pctAHC)}% after housing costs">${grid}${track(62, i.pctBHC, "Before housing costs")}${track(124, i.pctAHC, "After housing costs")}</svg>`;
+  }
+  function wealthRuler(total) {
+    const W = 600, H = 120, l = 24, r = 24, lo = 3, hi = 7; // log10 £1,000 to £10m
+    const x = v => l + (Math.min(Math.max(Math.log10(Math.max(v, 1000)), lo), hi) - lo) / (hi - lo) * (W - l - r);
+    const S2 = S.was, y = 56;
+    let marks = "";
+    [[S2.median, "Median"], [S2.p90, "Top 10%"], [S2.p99, "Top 1%"]].forEach(([v, t]) => (marks += `<line class="mean" x1="${x(v)}" x2="${x(v)}" y1="18" y2="${y + 10}"/><text x="${x(v)}" y="14" text-anchor="middle">${t}</text>`));
+    let ticks = "";
+    [[1e3, "£1k"], [1e4, "£10k"], [1e5, "£100k"], [1e6, "£1m"], [1e7, "£10m"]].forEach(([v, t]) => (ticks += `<text x="${x(v)}" y="${H - 6}" text-anchor="middle">${t}</text>`));
+    const ux = x(total);
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Your household wealth of ${gbp(total)} on a scale from £1,000 to £10 million">
+      <line class="axis" x1="${l}" x2="${W - r}" y1="${y}" y2="${y}"/>${marks}${ticks}
+      <line class="you-line" x1="${ux}" x2="${ux}" y1="${y - 12}" y2="${y + 12}"/><text class="you" x="${ux}" y="${y + 28}" text-anchor="${ux > W - 90 ? "end" : ux < 90 ? "start" : "middle"}">You: ${gbp(total)}${total < 1000 ? " (shown at £1k)" : ""}</text></svg>`;
+  }
+  const ladder = (items, isYou) => `<ol class="cc-ladder">${items.map(it => `<li class="${isYou(it) ? "you" : ""}"><i>${esc(it[0])}</i>${esc(it[1])}</li>`).join("")}</ol>`;
+  function wrightGrid(v) {
+    const td = name => `<td class="${name === v ? "you" : ""}">${name}</td>`;
+    const owners = ["Bourgeoisie", "Small Employers", "Petty Bourgeoisie"];
+    const g = [["High", "Expert Managers", "Semi-Credentialled Managers", "Uncredentialled Managers"], ["Medium", "Expert Supervisors", "Semi-Credentialled Supervisors", "Uncredentialled Supervisors"], ["Low", "Expert Non-Managers", "Semi-Credentialled Workers", "Uncredentialled Workers"]];
+    return `<div class="cc-wright">
+      <table><caption>Owners of the means of production</caption><thead><tr><th>Capital ownership</th></tr></thead><tbody>${owners.map(o => `<tr>${td(o)}</tr>`).join("")}</tbody></table>
+      <table><caption>Non-owners (wage labourers)</caption><thead><tr><th rowspan="2">Organisational assets</th><th colspan="3">Skill and credential assets</th></tr><tr><th>High</th><th>Medium</th><th>Low</th></tr></thead>
+      <tbody>${g.map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(td).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+  function curve(score) {
+    const W = 600, H = 256, l = 30, r = 20, t = 40, b = 40, mu = 50, sd = 15;
+    const lo = Math.min(0, Math.floor(score / 10) * 10), hi = Math.max(100, Math.ceil(score / 10) * 10);
+    const x = s => l + (s - lo) / (hi - lo) * (W - l - r);
+    const peak = 1 / (sd * Math.sqrt(2 * Math.PI));
+    const y = s => H - b - (Math.exp(-((s - mu) ** 2) / (2 * sd * sd)) / (sd * Math.sqrt(2 * Math.PI))) / peak * (H - b - t);
+    let d = "";
+    for (let s = lo; s <= hi; s += 0.5) d += (d ? "L" : "M") + x(s).toFixed(1) + "," + y(s).toFixed(1);
+    const area = d + `L${x(hi)},${H - b}L${x(lo)},${H - b}Z`;
+    let ticks = ""; for (let s = lo; s <= hi; s += 25) ticks += `<line class="axis" x1="${x(s)}" x2="${x(s)}" y1="${H - b}" y2="${H - b + 5}"/><text x="${x(s)}" y="${H - b + 20}" text-anchor="middle">${s}</text>`;
+    const ux = x(score), anchor = ux > W - 120 ? "end" : ux < 120 ? "start" : "middle";
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Your CAMSIS score of ${score.toFixed(2)} on a distribution centred on 50">
+      <path class="area" d="${area}"/><path class="line" d="${d}"/>
+      <line class="axis" x1="${l}" x2="${W - r}" y1="${H - b}" y2="${H - b}"/>${ticks}
+      <line class="mean" x1="${x(mu)}" x2="${x(mu)}" y1="${t - 6}" y2="${H - b}"/><text x="${x(mu) - 6}" y="${H - b - 8}" text-anchor="end">Mean 50</text>
+      <line class="you-line" x1="${ux}" x2="${ux}" y1="${t - 14}" y2="${H - b}"/><text class="you" x="${ux}" y="${t - 20}" text-anchor="${anchor}">You: ${score.toFixed(2)}</text>
+      <text x="${(W + l - r) / 2}" y="${H - 4}" text-anchor="middle">CAMSIS score</text></svg>`;
+  }
+
+  go("choose", false);
+})();
+</script>
+
+<footer class="site"><div class="container"><span>Scott Oatley / University College London</span><a href="mailto:qtznoat@ucl.ac.uk">qtznoat@ucl.ac.uk</a></div></footer>
+</body>
+</html>

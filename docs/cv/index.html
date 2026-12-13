@@ -38,8 +38,13 @@
       <a class="btn primary" href="../cv/AcademicCV.pdf">Download CV (PDF)</a>
     </div>
   </div>
-  <iframe class="cv-frame" src="../cv/AcademicCV.pdf" title="CV of Scott Oatley"></iframe>
+  <iframe class="cv-frame" id="cv-reader" title="CV of Scott Oatley"></iframe>
 </main>
+<script>
+// Put the current time on the end of the PDF's address, so the reader always loads the newest CV
+// and never a copy the browser saved earlier.
+document.getElementById("cv-reader").src = "../cv/AcademicCV.pdf?t=" + Date.now();
+</script>
 
 <footer class="site"><div class="container"><span>Scott Oatley / University College London</span><a href="mailto:qtnzoat@ucl.ac.uk">qtnzoat@ucl.ac.uk</a></div></footer>
 </body>

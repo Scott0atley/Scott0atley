@@ -274,11 +274,11 @@ fit &lt;- lavaan::sem('y ~ x1 + x2 + x3', data = dat, missing = "fiml", fixed.x 
 <details><summary>A fieldwork tablet crashes on random days and loses those interviews.</summary><p><b>MCAR.</b> Deletion is unbiased; you only lose precision.</p></details>
 <details><summary>Older respondents skip a wellbeing item more often. Age is in the model, and wellbeing is a covariate.</summary><p><b>MAR, covariate-driven.</b> Deletion is unbiased. FIML or MI would be more precise.</p></details>
 <details><summary>In a model of GCSE attainment, parental education is missing more often for pupils with low attainment.</summary><p><b>MAR, but outcome-driven.</b> Deletion is biased. Use FIML, MI or IPW, with attainment in the imputation model.</p></details>
-<details><summary>People with high debts are less likely to report them, and nothing you observe predicts this.</summary><p><b>MNAR.</b> No standard method is guaranteed. Use auxiliaries, sensitivity analysis, and say so in the write-up.</p></details>
+<details><summary>People with high debts are less likely to report them, and nothing you observe predicts this.</summary><p><b>MNAR.</b> If debt is a covariate and missingness is unrelated to the outcome, deletion is still unbiased. Otherwise no standard method is guaranteed: use auxiliaries, sensitivity analysis, and say so in the write-up.</p></details>
 <h3>Which method would you use?</h3>
 <details><summary>40% missing on parental income; missingness is predicted by region and school type, both in your model.</summary><p>Complete records analysis is valid. MI or FIML with auxiliaries would be more precise.</p></details>
 <details><summary>25% missing on a wellbeing covariate; pupils with poor attendance (your outcome) skip it more.</summary><p>FIML or MI, with attendance in the imputation model.</p></details>
-<details><summary>Self-reported drinking is missing more often for heavy drinkers, and nothing observed predicts it well.</summary><p>MI with auxiliaries, plus sensitivity analysis and an honest write-up.</p></details>
+<details><summary>Self-reported drinking is missing more often for heavy drinkers, and nothing observed predicts it well.</summary><p>It depends on the outcome. If drinking is a covariate and missingness is unrelated to the outcome, complete records analysis is valid and MI can be biased. If not, or if drinking is the outcome: MI with auxiliaries, plus sensitivity analysis and an honest write-up.</p></details>
 
 <!-- ====================================================== 13 -->
 <h2 id="code"><span class="num">13</span>Code and reading</h2>
@@ -323,6 +323,7 @@ summary(pool(with(imp, lm(income ~ age + gender + education))))</pre>
 </ul>
 <h3>Reading</h3>
 <div class="refs">
+  <p>Bartlett, J.W., Carpenter, J.R., Tilling, K. and Vansteelandt, S. (2014) Improving upon the efficiency of complete case analysis when covariates are MNAR. <i>Biostatistics</i>, 15(4), 719&ndash;730.</p>
   <p>Carpenter, J.R. and Kenward, M.G. (2012) <i>Multiple Imputation and its Application</i>. Wiley.</p>
   <p>Collins, L.M., Schafer, J.L. and Kam, C.-M. (2001) A comparison of inclusive and restrictive strategies in modern missing data procedures. <i>Psychological Methods</i>, 6(4), 330&ndash;351.</p>
   <p>Enders, C.K. (2010) <i>Applied Missing Data Analysis</i>. Guilford.</p>
@@ -824,7 +825,8 @@ if (typeof module !== "undefined") module.exports = MD;
   function renderGuide() {
     const q1 = document.querySelector('input[name="q1"]:checked'), q2 = document.querySelector('input[name="q2"]:checked'), out = $("guide-out");
     if (!q1 || !q2) { out.innerHTML = '<span class="muted">Answer both questions.</span>'; return; }
-    if (q2.value === "yes") out.innerHTML = "<b>No standard method is guaranteed to be unbiased.</b> Use multiple imputation with as many good auxiliary variables as you can find; they recover the part of the missing information that observed data can predict. Then run a sensitivity analysis (delta adjustment or pattern-mixture models) and say clearly in the write-up what remains uncertain.";
+    if (q1.value === "no" && q2.value === "yes") out.innerHTML = "<b>Complete records analysis is still unbiased</b> (White and Carlin, 2010; Bartlett et al., 2014). Dropping cases because of a covariate's own value leaves the regression undisturbed, as long as the outcome plays no part. FIML and multiple imputation assume MAR, so they can be biased here. Report your argument for why missingness is unrelated to the outcome, and run a sensitivity analysis.";
+    else if (q2.value === "yes") out.innerHTML = "<b>No standard method is guaranteed to be unbiased.</b> Use multiple imputation with as many good auxiliary variables as you can find; they recover the part of the missing information that observed data can predict. Then run a sensitivity analysis (delta adjustment or pattern-mixture models) and say clearly in the write-up what remains uncertain.";
     else if (q1.value === "no") out.innerHTML = "<b>Complete records analysis is unbiased here.</b> FIML or multiple imputation with auxiliary variables will be more precise, which matters most when a lot of data are missing. Report your argument for why missingness is unrelated to the outcome.";
     else out.innerHTML = "<b>Use FIML or multiple imputation</b>, with the outcome and good auxiliary variables in the imputation model. Inverse probability weighting is also valid but much less precise. Don't rely on complete records analysis: it is likely to be biased, and its output won't warn you.";
   }

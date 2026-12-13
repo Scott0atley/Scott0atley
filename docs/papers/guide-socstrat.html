@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>socstrat: an interactive guide | Scott Oatley</title>
-<meta name="description" content="Design and method of the socstrat Stata command (Stata Journal, accepted): derivation matrices, syntax, the paper's worked examples and design decisions.">
+<meta name="description" content="Design and method of the socstrat Stata command (Stata Journal, 2026): derivation matrices, syntax, the paper's worked examples and design decisions.">
 <link rel="stylesheet" href="guide.css?v=3">
 <style>
   .cmd { font-family:"Courier New", Courier, monospace; background:var(--light); border:1px solid #e3e3e3; padding:10px 12px; font-size:15px; margin:8px 0; white-space:pre-wrap; }
@@ -49,7 +49,7 @@
 <header id="start">
   <h1>socstrat: an interactive guide</h1>
   <p class="sub">The design and method behind a Stata command that builds British social class measures from occupation codes</p>
-  <p class="muted small">Oatley, S. (forthcoming) ‘socstrat: an automated command that constructs commonly employed British social stratification measures’, <em>The Stata Journal</em>. Accepted for publication.</p>
+  <p class="muted small">Based on: Oatley, S. (2026) ‘socstrat: An automated bulk recoding command that constructs commonly employed British social stratification measures’, <em>The Stata Journal</em>, 26(4), pp. 711–727. <a href="https://doi.org/10.1177/1536867X261508532">doi: 10.1177/1536867X261508532</a> (open access).</p>
   <p>Most British surveys record a person’s occupation as a Standard Occupational Classification (SOC) code and ask about their employment status. Turning those two variables into a social class measure means applying a large lookup table, a <em>derivation matrix</em>, by hand. <code>socstrat</code> does that in one line, for two measures (NS-SEC and the Registrar General’s Social Classes, RGSC) and for every SOC version from 1990 to 2020.</p>
   <p><b>Three things to take away</b></p>
   <ul>
@@ -158,6 +158,7 @@
 
 <h2 id="files"><span class="num">8</span>Code and reading</h2>
 <ul>
+  <li>The article (open access): <a href="https://doi.org/10.1177/1536867X261508532">socstrat: An automated bulk recoding command that constructs commonly employed British social stratification measures</a>, <em>The Stata Journal</em>, 26(4), 711–727</li>
   <li><a href="socstrat_examples_SO_v1.do">Example do-file from the paper</a>. Set the two folder paths at the top.</li>
   <li>Install: <code>ssc install socstrat</code>. Source: <a href="https://github.com/Scott0atley/socstrat">github.com/Scott0atley/socstrat</a></li>
   <li>Example data: <a href="https://datacatalogue.ukdataservice.ac.uk/studies/study/7023">UK Data Service SN 7023</a></li>

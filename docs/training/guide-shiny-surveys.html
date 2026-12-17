@@ -202,7 +202,7 @@ div(class = "survey-input",
   <li><a href="custom.css">Example .css</a> and <a href="customjavascript.js">example .js</a></li>
   <li>See it running: <a href="https://scottoatley.shinyapps.io/trainingapp/">the survey app on shinyapps.io</a></li>
 </ul>
-<footer>Scott Oatley. Everything on this page runs in your browser; nothing you type is sent anywhere.</footer>
+<footer>Scott Oatley. Everything on this page runs in your browser; nothing you type is sent anywhere. Visits are counted by <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, without cookies.</footer>
 </main>
 </div>
 <script>
@@ -309,5 +309,7 @@ $("qBtn").onclick = () => {
   $("quizOut").innerHTML = "<p><b>" + right + " of " + Q.length + " correct.</b></p>" + out;
 };
 </script>
+<script src="../assets/count-downloads.js"></script>
+<script data-goatcounter="https://scottoatley.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

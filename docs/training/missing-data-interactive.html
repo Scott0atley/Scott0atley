@@ -338,7 +338,7 @@ summary(pool(with(imp, lm(income ~ age + gender + education))))</pre>
   <p>White, I.R. and Carlin, J.B. (2010) Bias and efficiency of multiple imputation compared with complete-case analysis for missing covariate values. <i>Statistics in Medicine</i>, 29(28), 2920&ndash;2931.</p>
   <p>White, I.R., Royston, P. and Wood, A.M. (2011) Multiple imputation using chained equations: issues and guidance for practice. <i>Statistics in Medicine</i>, 30(4), 377&ndash;399.</p>
 </div>
-<footer>Scott Oatley, UCL Centre for Education Policy and Equalising Opportunities. All simulations run locally in your browser; no data are sent anywhere.</footer>
+<footer>Scott Oatley, UCL Centre for Education Policy and Equalising Opportunities. All simulations run locally in your browser; nothing you enter is sent anywhere. Visits are counted by <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, without cookies.</footer>
 </main>
 </div>
 
@@ -847,7 +847,7 @@ if (typeof module !== "undefined") module.exports = MD;
     document.querySelectorAll('#w-guide input').forEach((i) => (i.onchange = renderGuide));
     refreshSample(); renderMethods(); renderEvidence();
     // highlight current section in the contents
-    const links = [...document.querySelectorAll("nav a")], secs = links.map((a) => document.querySelector(a.getAttribute("href")));
+    const links = [...document.querySelectorAll(`nav[aria-label="Contents"] a`)], secs = links.map((a) => document.querySelector(a.getAttribute("href")));
     const onScroll = () => { let cur = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 120) cur = i; }); links.forEach((a, i) => a.classList.toggle("on", i === cur)); };
     window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   }
@@ -855,5 +855,7 @@ if (typeof module !== "undefined") module.exports = MD;
 })();
 
 </script>
+<script src="../assets/count-downloads.js"></script>
+<script data-goatcounter="https://scottoatley.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
